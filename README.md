@@ -2,6 +2,8 @@
 
 Web para aprender cuándo usar cada tiempo verbal en inglés: guía, asistente «¿Qué tiempo uso?» y ejercicios generados al momento (más de 6.000 combinaciones), con cuentas de usuario y progreso guardado por cuenta.
 
+<p align="center"><img src="docs/captura.png" alt="Pantalla de inicio de App Inglés" width="480"></p>
+
 **Probarla:** https://ab29andres.github.io/app-ingles/ (el modo invitado funciona sin cuenta).
 
 **Tecnología:** HTML, CSS y JavaScript sin frameworks (módulos por capas: datos, núcleo, UI y vistas) · Firebase Authentication (registro, verificación de correo y recuperación de contraseña) · `localStorage` para el progreso · servidor local en Node.js sin dependencias.
