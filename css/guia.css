@@ -1,0 +1,31 @@
+/* Tarjetas de la guía y asistente "¿Qué tiempo uso?". */
+
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.tarjeta {
+  background: var(--panel); border: 1px solid var(--borde); border-top: 6px solid var(--c);
+  border-radius: 20px; padding: 20px; box-shadow: var(--sombra);
+  transition: transform .25s;
+  animation: aparecer .5s ease both; animation-delay: var(--d, 0ms);
+}
+.tarjeta:hover { transform: translateY(-4px); }
+.tarjeta h2 { margin: 0; font-size: 20px; font-weight: 900; color: var(--c); }
+.tarjeta .es { margin: 2px 0 10px; color: var(--suave); font-size: 14px; font-weight: 700; }
+.tarjeta h3 { margin: 14px 0 4px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--suave); }
+.tarjeta p, .tarjeta li { margin: 0; font-size: 16px; line-height: 1.5; }
+.tarjeta ul { margin: 0; padding-left: 20px; }
+.formula { font-family: Consolas, monospace; font-size: 15px !important; background: var(--bg); padding: 6px 10px; border-radius: 10px; display: inline-block; }
+.claves span {
+  display: inline-block; margin: 3px 4px 3px 0; padding: 3px 10px; border-radius: 99px; font-size: 13px; font-weight: 700;
+  background: color-mix(in srgb, var(--c) 15%, transparent); color: var(--c);
+}
+.error { color: var(--rojo); font-weight: 600; }
+
+.pregunta { font-size: 24px; font-weight: 900; margin: 0 0 18px; }
+.ramas { display: flex; flex-direction: column; gap: 10px; }
+.rama {
+  text-align: left; padding: 16px 18px; border-radius: 16px; border: 2px solid var(--borde);
+  background: var(--panel); font-weight: 800; font-size: 17px;
+  transition: border-color .2s, transform .2s;
+  animation: aparecer .4s ease both; animation-delay: var(--d, 0ms);
+}
+.rama:hover { border-color: var(--primario); transform: translateX(6px); }

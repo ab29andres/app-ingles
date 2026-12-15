@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Inglés · Tiempos verbales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/inicio.css">
+  <link rel="stylesheet" href="css/guia.css">
+  <link rel="stylesheet" href="css/quiz.css">
+  <link rel="stylesheet" href="css/efectos.css">
+</head>
+<body class="sin-sesion">
+  <div class="fondo" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  </div>
+
+  <header class="barra">
+    <button class="logo" data-ir="inicio">🎓 <span>App<b>Inglés</b></span></button>
+    <div class="stats">
+      <div class="chip racha" id="chipRacha" title="Racha de aciertos seguidos">🔥 <b id="racha">0</b></div>
+      <div class="chip nivel" title="Nivel y experiencia">
+        <span>Nv <b id="nivel">1</b></span>
+        <span class="xpbar"><i id="xpFill"></i></span>
+      </div>
+      <button class="chip icono" id="sonido" title="Activar o quitar el sonido">🔊</button>
+      <button class="chip usuario" id="usuario" title="Cerrar sesión">
+        <span class="avatar" id="avatar">?</span><span id="usuarioNombre"></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Iniciar sesión / crear cuenta -->
+    <section id="v-login" class="vista">
+      <div class="login tarjeta-base">
+        <div class="login-cabecera">
+          <span class="login-emoji">🎓</span>
+          <h1>App<b>Inglés</b></h1>
+          <p class="texto-suave">Inicia sesión para guardar tu progreso</p>
+        </div>
+        <div id="avisoConfig" class="aviso" hidden>
+          ⚙️ El inicio de sesión aún no está configurado: sigue los pasos de <b>README.md</b> (Firebase).
+          Mientras tanto puedes entrar sin cuenta.
+        </div>
+        <form id="formLogin" novalidate>
+          <div class="seg login-tabs" data-grupo="loginModo">
+            <button type="button" data-v="entrar" class="on">Entrar</button><button type="button" data-v="registro">Crear cuenta</button>
+          </div>
+          <label class="campo" id="campoNombre" hidden>
+            <span>Nombre</span><input id="loginNombre" class="entrada-texto" type="text" autocomplete="name">
+          </label>
+          <label class="campo">
+            <span>Correo</span><input id="loginEmail" class="entrada-texto" type="email" autocomplete="email">
+          </label>
+          <label class="campo">
+            <span>Contraseña</span><input id="loginPass" class="entrada-texto" type="password" autocomplete="current-password">
+          </label>
+          <p id="loginError" class="login-error" hidden></p>
+          <button type="submit" id="loginBoton" class="btn-grande ancho">Entrar</button>
+          <button type="button" id="olvide" class="enlace">¿Olvidaste tu contraseña?</button>
+        </form>
+        <div class="separador" id="separadorLogin">o</div>
+        <button id="invitado" class="btn-suave ancho">Entrar sin cuenta</button>
+      </div>
+    </section>
+
+    <!-- Verificar correo -->
+    <section id="v-verificar" class="vista">
+      <div class="login tarjeta-base">
+        <div class="login-cabecera">
+          <span class="login-emoji">📬</span>
+          <h1>Revisa tu correo</h1>
+          <p class="texto-suave">Te hemos enviado un enlace a <b id="verificarEmail"></b>. Ábrelo para activar tu cuenta (mira también en spam).</p>
+        </div>
+        <button id="yaVerifique" class="btn-grande ancho">Ya lo he verificado ✅</button>
+        <div class="fila-botones centro">
+          <button id="reenviar" class="btn-suave">Reenviar correo</button>
+          <button id="otraCuenta" class="btn-suave">Usar otra cuenta</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inicio -->
+    <section id="v-inicio" class="vista">
+      <div class="hero tarjeta-base">
+        <div>
+          <h1 id="saludo">Hello! 👋</h1>
+          <p>Domina los tiempos verbales en inglés y deja de fallar.</p>
+          <p class="contador"><b id="numEjercicios">0</b> ejercicios distintos</p>
+        </div>
+        <div class="meta" title="Meta diaria">
+          <svg viewBox="0 0 120 120">
+            <circle class="pista-anillo" cx="60" cy="60" r="52"></circle>
+            <circle class="anillo" id="metaAnillo" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="meta-texto"><b id="metaNum">0</b><span>/ 20 hoy</span></div>
+        </div>
+      </div>
+
+      <div class="modos">
+        <button class="modo m-practica" id="btnPractica">
+          <span class="emoji">⚡</span><h3>Práctica libre</h3><p>Sin fin, a tu ritmo, con explicaciones</p>
+        </button>
+        <button class="modo m-examen" data-ir="examen">
+          <span class="emoji">🏆</span><h3>Examen</h3><p>Tiempos al azar y una nota final</p>
+        </button>
+        <button class="modo m-medida" data-ir="medida">
+          <span class="emoji">🎯</span><h3>A tu medida</h3><p>Elige tú qué tiempos practicar</p>
+        </button>
+        <button class="modo m-guia" data-ir="guia">
+          <span class="emoji">📚</span><h3>Guía</h3><p>Cuándo se usa cada tiempo</p>
+        </button>
+        <button class="modo m-elegir" data-ir="elegir">
+          <span class="emoji">🧭</span><h3>¿Qué tiempo uso?</h3><p>Responde y descúbrelo</p>
+        </button>
+      </div>
+
+      <h2 class="titulo">Tu progreso</h2>
+      <div class="tarjeta-base progreso">
+        <div class="resumen-stats">
+          <div><b id="statAciertos">0</b><span>aciertos</span></div>
+          <div><b id="statPrecision">—</b><span>precisión</span></div>
+          <div><b id="statMejor">0</b><span>mejor racha</span></div>
+        </div>
+        <div id="progreso"></div>
+      </div>
+    </section>
+
+    <!-- Guía -->
+    <section id="v-guia" class="vista">
+      <h2 class="titulo">📚 Guía de tiempos verbales</h2>
+      <div id="tarjetas" class="tarjetas"></div>
+    </section>
+
+    <!-- ¿Qué tiempo uso? -->
+    <section id="v-elegir" class="vista">
+      <h2 class="titulo">🧭 ¿Qué tiempo uso?</h2>
+      <div class="tarjeta-base panel">
+        <p id="pregunta" class="pregunta"></p>
+        <div id="ramas" class="ramas"></div>
+        <div id="resultado"></div>
+        <div class="fila-botones">
+          <button id="atras" class="btn-suave">← Atrás</button>
+          <button id="reiniciar" class="btn-suave">↺ Empezar de nuevo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Configurar examen -->
+    <section id="v-examen" class="vista">
+      <h2 class="titulo">🏆 Examen</h2>
+      <div class="tarjeta-base panel">
+        <p class="texto-suave">Te saldrán todos los tiempos mezclados. Al final verás tu nota, tu tiempo y la explicación de cada fallo.</p>
+        <h3 class="etiqueta-campo">Número de preguntas</h3>
+        <div class="seg" data-grupo="examenN">
+          <button data-v="10" class="on">10</button><button data-v="20">20</button><button data-v="40">40</button>
+        </div>
+        <h3 class="etiqueta-campo">Cómo responder</h3>
+        <div class="seg" data-grupo="examenTipo">
+          <button data-v="opciones" class="on">🔘 Elegir opción</button><button data-v="escribir">⌨️ Escribir el verbo</button>
+        </div>
+        <button id="empezarExamen" class="btn-grande">¡Empezar examen! 🚀</button>
+      </div>
+    </section>
+
+    <!-- A tu medida -->
+    <section id="v-medida" class="vista">
+      <h2 class="titulo">🎯 A tu medida</h2>
+      <div class="tarjeta-base panel">
+        <h3 class="etiqueta-campo">Tiempos verbales</h3>
+        <div id="chips" class="chips"></div>
+        <div class="fila-botones">
+          <button id="todos" class="btn-suave">Todos</button>
+          <button id="ninguno" class="btn-suave">Ninguno</button>
+          <button id="debiles" class="btn-suave">💪 Mis puntos débiles</button>
+        </div>
+        <h3 class="etiqueta-campo">Número de preguntas</h3>
+        <div class="seg" data-grupo="medidaN">
+          <button data-v="10">10</button><button data-v="20" class="on">20</button><button data-v="0">∞</button>
+        </div>
+        <h3 class="etiqueta-campo">Cómo responder</h3>
+        <div class="seg" data-grupo="medidaTipo">
+          <button data-v="opciones" class="on">🔘 Elegir opción</button><button data-v="escribir">⌨️ Escribir el verbo</button>
+        </div>
+        <p id="disponibles" class="texto-suave"></p>
+        <button id="empezarMedida" class="btn-grande">Practicar 🎯</button>
+      </div>
+    </section>
+
+    <!-- Preguntas -->
+    <section id="v-quiz" class="vista">
+      <div class="quiz">
+        <div class="quiz-cabecera">
+          <button id="salir" class="btn-suave">✕ Salir</button>
+          <span id="quizTitulo" class="quiz-titulo"></span>
+          <span id="reloj" class="reloj">⏱ 0:00</span>
+        </div>
+        <div class="barra-progreso" id="barraProgreso"><i id="quizBarra"></i></div>
+        <p id="quizContador" class="texto-suave contador-quiz"></p>
+
+        <div class="tarjeta-base tarjeta-quiz" id="tarjeta">
+          <span id="etiqueta" class="etiqueta-tiempo"></span>
+          <p id="frase" class="frase"></p>
+          <div id="opciones" class="opciones"></div>
+          <form id="escribir" class="escribir" autocomplete="off">
+            <input id="entrada" class="entrada-texto" type="text" placeholder="Escribe el verbo conjugado…" spellcheck="false" autocapitalize="off">
+            <button type="submit" class="btn-grande">Comprobar</button>
+          </form>
+          <div id="feedback" class="feedback"></div>
+          <button id="siguiente" class="btn-grande">Siguiente →</button>
+        </div>
+        <p class="texto-suave atajos">Atajos: teclas <kbd>1</kbd>–<kbd>4</kbd> para responder · <kbd>Enter</kbd> para seguir</p>
+      </div>
+    </section>
+
+    <!-- Resultados -->
+    <section id="v-resultados" class="vista">
+      <div class="tarjeta-base panel resultados">
+        <div class="nota">
+          <svg viewBox="0 0 160 160">
+            <circle class="pista-anillo" cx="80" cy="80" r="70"></circle>
+            <circle class="anillo" id="notaAnillo" cx="80" cy="80" r="70"></circle>
+          </svg>
+          <div class="nota-texto"><b id="nota">0</b><span>%</span></div>
+        </div>
+        <h2 id="mensaje" class="mensaje"></h2>
+        <p id="resumen" class="texto-suave"></p>
+        <div id="desglose" class="desglose"></div>
+        <div id="errores" class="errores"></div>
+        <div class="fila-botones centro">
+          <button id="repetir" class="btn-grande">↺ Otra vez</button>
+          <button class="btn-suave" data-ir="inicio">🏠 Inicio</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <canvas id="confeti" class="confeti"></canvas>
+
+  <!-- Firebase (cuentas por correo) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="js/config/firebase-config.js"></script>
+
+  <!-- Datos -->
+  <script src="js/datos/tiempos.js"></script>
+  <script src="js/datos/arbol.js"></script>
+  <script src="js/datos/ejercicios.js"></script>
+
+  <!-- Núcleo: lógica sin pantalla -->
+  <script src="js/nucleo/utilidades.js"></script>
+  <script src="js/nucleo/generador.js"></script>
+  <script src="js/nucleo/progreso.js"></script>
+  <script src="js/nucleo/auth.js"></script>
+
+  <!-- Interfaz -->
+  <script src="js/ui/efectos.js"></script>
+  <script src="js/ui/componentes.js"></script>
+  <script src="js/ui/navegacion.js"></script>
+  <script src="js/vistas/login.js"></script>
+  <script src="js/vistas/inicio.js"></script>
+  <script src="js/vistas/guia.js"></script>
+  <script src="js/vistas/modos.js"></script>
+  <script src="js/vistas/quiz.js"></script>
+  <script src="js/vistas/resultados.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+/* Iniciar sesión, crear cuenta y verificar correo. */
+
+.login { max-width: 430px; margin: 10px auto; padding: 32px 28px; text-align: center; }
+.login-emoji { font-size: 56px; display: inline-block; animation: botar 3s ease-in-out infinite; }
+.login-cabecera h1 { font-size: 32px; font-weight: 900; margin: 6px 0 4px; }
+.login-cabecera h1 b {
+  background: linear-gradient(90deg, var(--primario), var(--primario2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.login-cabecera p { margin: 0; line-height: 1.5; }
+
+.login form { text-align: left; margin-top: 22px; }
+.login-tabs { display: flex; width: 100%; margin-bottom: 4px; }
+.login-tabs button { flex: 1; }
+
+.campo { display: block; margin-top: 14px; }
+.campo span {
+  display: block; margin-bottom: 6px;
+  font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--suave);
+}
+
+.login-error { margin: 14px 0 0; color: var(--rojo); font-weight: 700; animation: temblar .4s ease; }
+
+.enlace {
+  display: block; width: 100%; margin-top: 14px; background: none; border: none;
+  color: var(--primario); font-weight: 800; text-align: center;
+}
+.enlace:hover { text-decoration: underline; }
+
+.separador { display: flex; align-items: center; gap: 12px; margin: 20px 0; color: var(--suave); font-weight: 700; }
+.separador::before, .separador::after { content: ""; flex: 1; height: 1px; background: var(--borde); }
+
+.aviso {
+  margin-top: 20px; padding: 12px 14px; border-radius: 14px; text-align: left; font-size: 15px; line-height: 1.5;
+  background: color-mix(in srgb, #f59e0b 14%, transparent); border: 1px solid #f59e0b;
+}
+#invitado { margin-top: 16px; }

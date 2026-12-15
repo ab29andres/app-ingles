@@ -1,0 +1,39 @@
+/* Animaciones compartidas, avisos, "+XP" y confeti. */
+
+@keyframes aparecer { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes entrar { from { opacity: 0; transform: translateX(40px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { transform: scale(.6); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes botar { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(6deg); } }
+@keyframes subir { from { opacity: 1; transform: translate(-50%, 0) scale(.8); } to { opacity: 0; transform: translate(-50%, -60px) scale(1.2); } }
+@keyframes temblar {
+  0%, 100% { transform: none; } 20% { transform: translateX(-10px); } 40% { transform: translateX(10px); }
+  60% { transform: translateX(-6px); } 80% { transform: translateX(6px); }
+}
+@keyframes flotarBlob {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(60px, 40px) scale(1.15); }
+  100% { transform: translate(-40px, 80px) scale(.95); }
+}
+
+.pop { animation: pop .45s cubic-bezier(.2, .9, .3, 1.6); }
+
+.toast {
+  position: fixed; left: 50%; top: 84px; z-index: 50; max-width: calc(100vw - 32px); text-align: center;
+  transform: translate(-50%, -30px) scale(.9); opacity: 0; pointer-events: none;
+  background: linear-gradient(135deg, var(--primario), var(--primario2)); color: #fff;
+  padding: 14px 24px; border-radius: 99px; font-weight: 900; font-size: 19px;
+  box-shadow: 0 14px 34px rgba(109, 94, 252, .45);
+  transition: transform .4s cubic-bezier(.2, .9, .3, 1.5), opacity .3s;
+}
+.toast.ver { transform: translate(-50%, 0) scale(1); opacity: 1; }
+
+.flotante {
+  position: fixed; z-index: 40; pointer-events: none; font-weight: 900; font-size: 20px; color: #f59e0b;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .15); animation: subir 1s ease-out forwards;
+}
+
+.confeti { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,73 @@
+/* Pantalla de inicio: saludo, meta diaria, modos y progreso. */
+
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 32px; flex-wrap: wrap; }
+.hero h1 {
+  margin: 0; font-size: 44px; font-weight: 900;
+  background: linear-gradient(90deg, var(--primario), var(--primario2), #f97316);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero p { margin: 6px 0 0; font-size: 19px; }
+.contador b { font-size: 22px; color: var(--primario); }
+
+/* Anillos (meta diaria y nota final) */
+.meta { position: relative; width: 120px; height: 120px; }
+.meta svg, .nota svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.pista-anillo { fill: none; stroke: var(--borde); stroke-width: 12; }
+.anillo { fill: none; stroke: var(--primario); stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 1s cubic-bezier(.2, .9, .3, 1); }
+.meta .anillo { stroke: #f97316; stroke-dasharray: 326.7; stroke-dashoffset: 326.7; }
+.meta-texto, .nota-texto { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.meta-texto b { font-size: 30px; font-weight: 900; line-height: 1; }
+.meta-texto span { font-size: 13px; color: var(--suave); font-weight: 700; }
+
+/* Tarjetas de modo: 3 arriba y 2 abajo */
+.modos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin-top: 20px; }
+.modo {
+  grid-column: span 2;
+  position: relative; overflow: hidden; text-align: left; border: none; color: #fff;
+  border-radius: 24px; padding: 22px; min-height: 170px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .14);
+  transition: transform .25s cubic-bezier(.2, .9, .3, 1.4), box-shadow .25s;
+}
+.modo:nth-child(n+4) { grid-column: span 3; }
+.modo::after {
+  content: ""; position: absolute; width: 160px; height: 160px; border-radius: 50%;
+  background: rgba(255, 255, 255, .16); right: -50px; bottom: -60px; transition: transform .4s;
+}
+.modo:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 20px 40px rgba(0, 0, 0, .2); }
+.modo:hover::after { transform: scale(1.4); }
+.modo:active { transform: scale(.97); }
+.modo h3 { margin: 10px 0 4px; font-size: 21px; font-weight: 900; }
+.modo p { margin: 0; opacity: .92; font-size: 15px; font-weight: 600; }
+.modo .emoji { font-size: 40px; display: inline-block; animation: botar 3s ease-in-out infinite; }
+.modo:nth-child(2) .emoji { animation-delay: -.6s; }
+.modo:nth-child(3) .emoji { animation-delay: -1.2s; }
+.modo:nth-child(4) .emoji { animation-delay: -1.8s; }
+.modo:nth-child(5) .emoji { animation-delay: -2.4s; }
+.m-practica { background: linear-gradient(135deg, #f97316, #ec4899); }
+.m-examen { background: linear-gradient(135deg, #7c3aed, #c026d3); }
+.m-medida { background: linear-gradient(135deg, #ec4899, #f43f5e); }
+.m-guia { background: linear-gradient(135deg, #3b82f6, #6366f1); }
+.m-elegir { background: linear-gradient(135deg, #10b981, #0ea5e9); }
+
+/* Progreso */
+.progreso { padding: 22px 26px; }
+.resumen-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; text-align: center; }
+.resumen-stats div { background: var(--bg); border-radius: 16px; padding: 12px; }
+.resumen-stats b { display: block; font-size: 26px; font-weight: 900; color: var(--primario); }
+.resumen-stats span { font-size: 13px; color: var(--suave); font-weight: 700; }
+
+/* Fila "tiempo · barra · %" (también en resultados) */
+.fila-tiempo { display: grid; grid-template-columns: 200px 1fr 60px; align-items: center; gap: 12px; padding: 7px 0; }
+.fila-tiempo .nombre { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.punto { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex-shrink: 0; }
+.pista-barra { height: 10px; background: var(--borde); border-radius: 99px; overflow: hidden; }
+.pista-barra i { display: block; height: 100%; background: var(--c); border-radius: 99px; width: 0; transition: width 1s cubic-bezier(.2, .9, .3, 1); }
+.fila-tiempo .pct { text-align: right; font-weight: 800; font-size: 14px; color: var(--suave); }
+
+@media (max-width: 640px) {
+  .hero { padding: 22px; }
+  .hero h1 { font-size: 34px; }
+  .modos { grid-template-columns: 1fr; }
+  .modo, .modo:nth-child(n+4) { grid-column: auto; min-height: 140px; }
+  .fila-tiempo { grid-template-columns: 1fr 70px 44px; }
+}
